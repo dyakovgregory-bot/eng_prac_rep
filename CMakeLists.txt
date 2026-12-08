@@ -19,6 +19,15 @@ FetchContent_MakeAvailable(fltk)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS "project/*.cpp")
 
-add_executable(project ${SOURCES})
+add_executable(project ${SOURCES}
+    project/game_cycle/window.cpp
+    project/game_cycle/window.h
+    project/game_cycle/constants.h
+    project/main.cpp)
+
 target_link_libraries(project PRIVATE fltk)
 
+target_include_directories(project PRIVATE 
+    ${fltk_SOURCE_DIR} 
+    ${fltk_BINARY_DIR}
+)
