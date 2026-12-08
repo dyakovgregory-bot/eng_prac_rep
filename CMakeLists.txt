@@ -23,7 +23,9 @@ add_executable(project ${SOURCES}
     project/game_cycle/window.cpp
     project/game_cycle/constants.h
     project/main.cpp
-    project/player/player.cpp)
+    project/player/player.cpp
+    project/projectile/projectile.cpp
+    project/projectile/spawner.cpp)
 
 target_link_libraries(project PRIVATE fltk)
 

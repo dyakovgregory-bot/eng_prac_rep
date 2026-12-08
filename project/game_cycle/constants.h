@@ -20,6 +20,8 @@ namespace Config {
     constexpr int LINE_TOP_Y = 130; // sit to dodge
     constexpr int LINE_MIDDLE_Y = 300; // use costume to dodge
     constexpr int LINE_BOTTOM_Y = 470; // jump to dodge
+    constexpr int PROJ_WIDTH = 40;
+    constexpr int PROJ_HEIGHT = 40;
 
     // Speed (px/sec)
     constexpr double PROJECTILE_SPEED = 250.0;
