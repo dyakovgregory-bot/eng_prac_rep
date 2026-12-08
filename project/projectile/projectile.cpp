@@ -1,0 +1,22 @@
+#include "projectile/projectile.h"
+#include "../game_cycle/constants.h"
+
+Projectile::Projectile(int line, double x, double speed, int dirSign)
+    : line_(line), x_(x), speed_(speed), dirSign_(dirSign), counted_(false) {
+    w_ = Config::PROJ_WIDTH;
+    h_ = Config::PROJ_HEIGHT;
+
+    int base = (line == 0) ? Config::LINE_BOTTOM
+             : (line == 2) ? Config::LINE_TOP
+                           : Config::LINE_MIDDLE;
+    y_ = base - Config::PROJ_HEIGHT;   // "стоит" на линии
+}
+
+void Projectile::update(double dt) {
+    x_ += dirSign_ * speed_ * dt;
+}
+
+bool Projectile::offScreen() const {
+    return (dirSign_ > 0 && x_ > Config::WINDOW_WIDTH + 100) ||
+           (dirSign_ < 0 && x_ < -100);
+}
