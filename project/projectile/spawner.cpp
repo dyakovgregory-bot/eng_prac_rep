@@ -1,22 +1,48 @@
-#pragma once
-#include <vector>
-#include "projectile/projectile.h"
+#include "spawner.h"
+#include "../game_cycle/constants.h"
+#include <algorithm>
+#include <cstdlib>
 
-class Spawner {
-public:
-    Spawner();
-    void reset();
+Spawner::Spawner() { reset(); }
 
-    // playerDir: +1 = смотрит вправо, -1 = влево
-    void update(double dt, int playerDir, double elapsed);
+void Spawner::reset() {
+    projectiles_.clear();
+    timer_ = -0.5;       // полсекунды до первого спавна
+    lastLine_ = -1;
+}
 
-    std::vector<Projectile>& projectiles() { return projectiles_; }
-    const std::vector<Projectile>& projectiles() const { return projectiles_; }
+void Spawner::spawn(int playerDir, double speed) {
+    // выбираем линию, желательно не ту же, что в прошлый раз
+    int line = std::rand() % 3;
+    if (line == lastLine_) line = (line + 1 + std::rand() % 2) % 3;
+    lastLine_ = line;
 
-private:
-    std::vector<Projectile> projectiles_;
-    double timer_;
-    int    lastLine_;
+    // летят СО стороны, куда смотрит персонаж, и двигаются к нему
+    int projDir = (playerDir > 0) ? -1 : +1;
+    double x = (playerDir > 0) ? Config::WINDOW_WIDTH + 20.0
+                               : -Config::PROJ_W - 20.0;
 
-    void spawn(int playerDir, double speed);
-};
+    projectiles_.emplace_back(line, x, speed, projDir);
+}
+
+void Spawner::update(double dt, int playerDir, double elapsed) {
+    // рост сложности
+    double t = std::min(1.0, elapsed / Config::DIFFICULTY_TIME);
+    double speed    = Config::BASE_PROJ_SPEED
+                    + (Config::MAX_PROJ_SPEED - Config::BASE_PROJ_SPEED) * t;
+    double interval = Config::BASE_SPAWN_INTERVAL
+                    + (Config::MIN_SPAWN_INTERVAL - Config::BASE_SPAWN_INTERVAL) * t;
+
+    timer_ += dt;
+    while (timer_ >= interval) {
+        timer_ -= interval;
+        spawn(playerDir, speed);
+    }
+
+    for (auto& p : projectiles_) p.update(dt);
+
+    projectiles_.erase(
+        std::remove_if(projectiles_.begin(), projectiles_.end(),
+                       [](const Projectile& p){ return p.offScreen(); }),
+        projectiles_.end());
+}
