@@ -1,0 +1,24 @@
+cmake_minimum_required(VERSION 3.15)
+project(EngPrac CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+include(FetchContent)
+
+set(FLTK_BUILD_TEST OFF CACHE BOOL "" FORCE)
+set(FLTK_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+
+FetchContent_Declare(
+    fltk
+    GIT_REPOSITORY https://github.com/fltk/fltk
+    GIT_TAG        release-1.3.9
+    GIT_SHALLOW    TRUE
+)
+FetchContent_MakeAvailable(fltk)
+
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS "project/*.cpp")
+
+add_executable(project ${SOURCES})
+target_link_libraries(project PRIVATE fltk)
+
