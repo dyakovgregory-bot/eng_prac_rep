@@ -3,13 +3,16 @@
 #include <FL/Fl_Double_Window.H>
 
 // Заглушка класса игры, чтобы окно уже сейчас могло вызывать game.update()
-struct Game {
-    void update(double dt) {
+struct Game
+{
+    void update(double dt)
+    {
         // Сюда позже добавится логика движения снарядов и проверки столкновений
     }
 };
 
-class GameWindow : public Fl_Double_Window {
+class GameWindow : public Fl_Double_Window
+{
 private:
     Game game;
     static void timerCallback(void* userdata); // Коллбэк для Fl::add_timeout

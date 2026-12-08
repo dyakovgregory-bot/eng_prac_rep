@@ -6,9 +6,9 @@ Projectile::Projectile(int line, double x, double speed, int dirSign)
     w_ = Config::PROJ_WIDTH;
     h_ = Config::PROJ_HEIGHT;
 
-    int base = (line == 0) ? Config::LINE_BOTTOM
-             : (line == 2) ? Config::LINE_TOP
-                           : Config::LINE_MIDDLE;
+    int base = (line == 0) ? Config::LINE_BOTTOM_Y
+             : (line == 2) ? Config::LINE_TOP_Y
+                           : Config::LINE_MIDDLE_Y;
     y_ = base - Config::PROJ_HEIGHT;   // "стоит" на линии
 }
 

@@ -21,10 +21,11 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS "project/*.cpp")
 
 add_executable(project ${SOURCES}
     project/game_cycle/window.cpp
-    project/game_cycle/window.h
     project/game_cycle/constants.h
     project/main.cpp
-    project/person/person.cpp)
+    project/player/player.cpp
+    project/projectile/projectile.cpp
+    project/projectile/spawner.cpp)
 
 target_link_libraries(project PRIVATE fltk)
 
