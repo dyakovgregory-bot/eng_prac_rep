@@ -98,26 +98,13 @@ int GameWindow::handle(int event)
                 game.onRight();
                 return 1;
             }
-            if (key == FL_Up || key == 'w')
-            {
-                game.onUp();
-                return 1;
-            }
-            if (key == FL_Down || key == 's')
-            {
-                game.onDown();
-                return 1;
-            }
-            if (key == ' ')
-            {
-                game.onJump();
-                return 1;
-            }
-            if (key == FL_Control_L || key == 'c')
-            {
-                game.onSit();
-                return 1;
-            }
+            if (key == ' ' || key == FL_Up || key == 'w') { game.onJump(); return 1; }
+            if (key == FL_Control_L || key == FL_Down || key == 's') { game.onSit(); return 1; }
+            
+            // Переключение постоянной формы (цвета)
+            if (key == '1' || key == 'j') { game.onForm(FormColor::Red);   return 1; }
+            if (key == '2' || key == 'k') { game.onForm(FormColor::Green); return 1; }
+            if (key == '3' || key == 'l') { game.onForm(FormColor::Blue);  return 1; }
         }
     }
 

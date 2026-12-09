@@ -22,11 +22,15 @@ void Spawner::spawn(int playerDirection, double speed)
     }
     lastLine_ = line;
 
-    // летят СО стороны, куда смотрит персонаж, и двигаются к нему
-    int projectileDirection = (playerDirection > 0) ? -1 : +1;
-    double x = (playerDirection > 0) ? Config::WINDOW_WIDTH + 20.0 : -Config::PROJ_WIDTH - 20.0;
+    // Случайная сторона: +1 (летит слева направо) или -1 (летит справа налево)
+    int projectileDirection = (std::rand() % 2 == 0) ? +1 : -1;
+    double x = (projectileDirection > 0) ? -Config::PROJ_WIDTH - 20.0
+                             : Config::WINDOW_WIDTH + 20.0;
 
-    projectiles_.emplace_back(line, x, speed, projectileDirection);
+    // Случайный цвет снаряда
+    ProjColor color = static_cast<ProjColor>(std::rand() % 3);
+
+    projectiles_.emplace_back(line, x, speed, projectileDirection, color);
 }
 
 void Spawner::update(double dt, int playerDirection, double elapsed)

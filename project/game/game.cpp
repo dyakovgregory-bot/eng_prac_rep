@@ -46,7 +46,7 @@ void Game::update(double dt)
     if (state_ != GameState::Playing) return;
 
     elapsed_ += dt;
-    player_.returnToStand(dt);
+    player_.update(dt);
 
     int dir = (player_.direction() == Direction::Right) ? +1 : -1;
     spawner_.update(dt, dir, elapsed_);
@@ -72,41 +72,54 @@ void Game::checkCollisions()
         // проверяем пересечение по X
         double playerLeftX = player_.posX();
         double playerRightX = player_.posX() + player_.width();
+        double playerCenter = player_.posX() + player_.width() * 0.5;
+
         double projectileLeftX = projectile.posX();
         double projectileRightX = projectile.posX() + projectile.width();
+        double projectileCenter = projectile.posX() + projectile.width() * 0.5;
+
         if (projectileRightX < playerLeftX || projectileLeftX > projectileRightX) continue;
 
-        // X пересеклись
-        if (projectile.line() != player_.line())
-        {
-            // на другой линии — пролетает мимо
-            projectile.markCounted();
+        // 1. Проверяем направление взгляда по реальной позиции снаряда:
+        // Если снаряд левее центра игрока — смотрим влево (Left)
+        // Если снаряд правее центра игрока — смотрим вправо (Right)
+        bool facingObject = (projectileCenter <= playerCenter && player_.direction() == Direction::Left) ||
+                            (projectileCenter >= playerCenter && player_.direction() == Direction::Right);
+
+        // 2. Проверяем совпадение цвета окантовки с цветом объекта
+        bool matchingForm =
+            (projectile.color() == ProjColor::Red   && player_.form() == FormColor::Red) ||
+            (projectile.color() == ProjColor::Green && player_.form() == FormColor::Green) ||
+            (projectile.color() == ProjColor::Blue  && player_.form() == FormColor::Blue);
+
+        bool dodgedByForm = facingObject && matchingForm;
+
+        // 3. Проверяем прыжок / присед
+        bool dodgedByHeight = false;
+        if (projectile.line() == 0) dodgedByHeight = player_.isJumping();
+        else if (projectile.line() == 2) dodgedByHeight = player_.isSitting();
+
+        // Если отбили формой — объект сразу исчезает (markBlocked)
+        if (dodgedByForm) {
+            projectile.markBlocked();
+            score_++;
+            std::printf("blocked! score=%d\n", score_);
             continue;
         }
 
-        // та же линия — проверяем стойку
-        bool dodged = false;
-        if (projectile.line() == 0)
-        {
-            dodged = player_.isJumping(); // низ → прыжок
-        }
-        else if (projectile.line() == 1)
-        {
-            dodged = player_.stance() == Posture::Stand; // середина → Stand
-        }
-        else
-        {
-            dodged = player_.isSitting(); // верх → присед
-        }
-
-        projectile.markCounted();
-        if (dodged)
-        {
+        if (dodgedByHeight) {
+            projectile.markCounted();
             score_++;
             std::cout << "dodged! score= " << std::to_string(score_) << "\n";
+            continue;
         }
-        else
-        {
+
+        // Если уворот не выполнен и снаряд дошел до центра игрока — засчитываем урон и убираем объект
+        bool passedCenter = (projectile.dirSign() > 0 && projectileCenter >= playerCenter) ||
+                            (projectile.dirSign() < 0 && projectileCenter <= playerCenter);
+
+        if (passedCenter) {
+            projectile.markBlocked();
             lives_--;
             std::cout << "hit! lives= " << std::to_string(lives_) << "\n";
         }
