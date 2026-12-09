@@ -52,11 +52,13 @@ void Renderer::drawPlayer(const Player& p)
 
 void Renderer::drawObstacles(const Spawner& s)
 {
+    
     for (const auto& o : s.projectiles())
     {
-        if (o.line() == 0) fl_color(220, 80, 80);   // низ — красный
-        else if (o.line() == 1) fl_color(80, 200, 80);   // середина — зелёный
-        else fl_color(80, 120, 220);  // верх — синий
+        if (o.blocked()) continue;
+        if (o.color() == ProjColor::Red)        fl_color(255, 60, 60);   // красный
+        else if (o.color() == ProjColor::Green) fl_color(60, 255, 100);  // зелёный
+        else                                    fl_color(70, 150, 255);  // синий
         fl_rectf((int)o.posX(), (int)o.posY(), (int)o.width(), (int)o.height());
     }
 }
