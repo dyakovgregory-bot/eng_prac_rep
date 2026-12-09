@@ -17,7 +17,7 @@ namespace Config {
     constexpr double PLAYER_POS_X = 450.0; // initial position, center of screen
     constexpr int START_LIVES = 3;
 
-    // Projectile line coordinates
+    // Projectile
     constexpr int LINE_TOP_Y = 130; // sit to dodge
     constexpr int LINE_MIDDLE_Y = 300; // use costume to dodge
     constexpr int LINE_BOTTOM_Y = 470; // jump to dodge
@@ -27,8 +27,6 @@ namespace Config {
     constexpr double MAX_PROJ_SPEED = 900.0;
     constexpr double BASE_SPAWN_INTERVAL = 1.2;
     constexpr double MIN_SPAWN_INTERVAL = 0.35;
-    constexpr double DIFFICULTY_TIME = 60.0; // секунд до максимума
-
-    // Speed (px/sec)
-    constexpr double PROJECTILE_SPEED = 250.0;
+    constexpr double DIFFICULTY_TIME = 60.0; // sec till max
+    constexpr double PROJECTILE_SPEED = 250.0; // px/sec
 }

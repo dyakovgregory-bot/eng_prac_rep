@@ -1,12 +1,11 @@
 #pragma once
-#include <FL/Fl.H>
+#include "game/game.h"
+#include "user_interface/hud.h"
+#include "user_interface/menu.h"
 #include <FL/Fl_Double_Window.H>
-#include "../game/game.h"
-#include "../user_interface/game_state.h"
-#include "../user_interface/hud.h"
-#include "../user_interface/menu.h"
 
-class GameWindow : public Fl_Double_Window {
+class GameWindow : public Fl_Double_Window
+{
 private:
     Game game;
     HUD hud;

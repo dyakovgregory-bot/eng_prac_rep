@@ -1,6 +1,5 @@
-#include "player.h"
-#include "../game_cycle/constants.h"
-
+#include "player/player.h"
+#include "game_cycle/constants.h"
 
 static int lineY(int line)
 {
@@ -18,7 +17,7 @@ void Player::reset()
 {
     width_ = Config::PLAYER_WIDTH;
     height_ = Config::PLAYER_HEIGHT;
-    pos_x_ = Config::PLAYER_POS_X;
+    posX_ = Config::PLAYER_POS_X;
     line_ = 1;
     posture_ = Posture::Stand;
     direction_ = Direction::Right;
@@ -31,15 +30,22 @@ void Player::recomputeY()
     double base = lineY(line_);
     double height = (posture_ == Posture::Sit) ? Config::SIT_HEIGHT : Config::PLAYER_HEIGHT;
     height_ = height;
-    pos_y_ = base - height;
+    posY_ = base - height;
     if (posture_ == Posture::Jump)
     {
-        pos_y_ -= Config::JUMP_HEIGHT;
+        posY_ -= Config::JUMP_HEIGHT;
     }
 }
 
-void Player::turnLeft() { direction_ = Direction::Left; }
-void Player::turnRight() { direction_ = Direction::Right; }
+void Player::turnLeft()
+{
+    direction_ = Direction::Left;
+}
+
+void Player::turnRight()
+{
+    direction_ = Direction::Right;
+}
 
 void Player::moveUp()
 {

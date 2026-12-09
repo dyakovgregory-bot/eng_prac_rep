@@ -1,8 +1,9 @@
-#include "menu.h"
+#include "user_interface/menu.h"
 #include <FL/fl_draw.H>
 #include <string>
 
-void Menu::drawOverlay(int w, int h) const {
+void Menu::drawOverlay(int w, int h) const
+{
     // Полупрозрачная (или тёмная) подложка поверх игры
     fl_color(fl_rgb_color(30, 30, 40));
     fl_rectf(w / 2 - 200, h / 2 - 150, 400, 300);
@@ -11,7 +12,8 @@ void Menu::drawOverlay(int w, int h) const {
     fl_rect(w / 2 - 200, h / 2 - 150, 400, 300);
 }
 
-void Menu::drawButton(const char* label, int w, int yPos) {
+void Menu::drawButton(const char* label, int w, int yPos)
+{
     btnX = w / 2 - btnW / 2;
     btnY = yPos;
 
@@ -25,7 +27,8 @@ void Menu::drawButton(const char* label, int w, int yPos) {
     fl_draw(label, btnX, btnY, btnW, btnH, FL_ALIGN_CENTER);
 }
 
-void Menu::drawStartMenu(int w, int h) {
+void Menu::drawStartMenu(int w, int h)
+{
     drawOverlay(w, h);
 
     fl_color(FL_WHITE);
@@ -38,7 +41,8 @@ void Menu::drawStartMenu(int w, int h) {
     drawButton("START GAME", w, h / 2 + 20);
 }
 
-void Menu::drawPauseMenu(int w, int h) {
+void Menu::drawPauseMenu(int w, int h)
+{
     drawOverlay(w, h);
 
     fl_color(FL_YELLOW);
@@ -52,7 +56,8 @@ void Menu::drawPauseMenu(int w, int h) {
     drawButton("RESUME", w, h / 2 + 30);
 }
 
-void Menu::drawGameOver(int w, int h, int finalScore) {
+void Menu::drawGameOver(int w, int h, int finalScore)
+{
     drawOverlay(w, h);
 
     fl_color(FL_RED);
@@ -67,7 +72,8 @@ void Menu::drawGameOver(int w, int h, int finalScore) {
     drawButton("RESTART (ENTER)", w, h / 2 + 20);
 }
 
-bool Menu::isButtonClicked(int mouseX, int mouseY) const {
+bool Menu::isButtonClicked(int mouseX, int mouseY) const
+{
     return (mouseX >= btnX && mouseX <= btnX + btnW &&
             mouseY >= btnY && mouseY <= btnY + btnH);
 }

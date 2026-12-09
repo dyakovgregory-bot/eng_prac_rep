@@ -1,7 +1,8 @@
 #pragma once
-#include "../game/game.h"
+#include "game/game.h"
 
-namespace Renderer {
+namespace Renderer
+{
     void drawBackground();
     void drawLines();
     void drawPlayer(const Player& p);

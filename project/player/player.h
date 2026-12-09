@@ -15,10 +15,10 @@ public:
     void moveDown();
     void jump();
     void sit();
-    void returnToStand(double dt); // update
+    void returnToStand(double dt);
 
-    double pos_x() const { return pos_x_; }
-    double pos_y() const { return pos_y_; }
+    double posX() const { return posX_; }
+    double posY() const { return posY_; }
     double width()  const { return width_; }
     double height() const { return height_; }
 
@@ -29,7 +29,7 @@ public:
     bool isSitting() const { return posture_ == Posture::Sit; }
 
 private:
-    double pos_x_, pos_y_, width_, height_;
+    double posX_, posY_, width_, height_;
     int line_;
     Posture posture_;
     Direction direction_;

@@ -1,7 +1,7 @@
 #pragma once
-#include "game_state.h"
 
-class Menu {
+class Menu
+{
 private:
     // Координаты виртуальной кнопки по центру экрана
     int btnX = 0;

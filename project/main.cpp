@@ -1,5 +1,6 @@
 #include "game_cycle/window.h"
 #include "game_cycle/constants.h"
+#include <FL/Fl.H>
 
 int main()
 {

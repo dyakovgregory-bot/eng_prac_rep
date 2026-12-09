@@ -1,7 +1,8 @@
 #pragma once
-#include "game_state.h"
+#include "user_interface/game_state.h"
 
-class HUD {
+class HUD
+{
 public:
     void draw(const GameStats& stats, int windowWidth) const;
 };

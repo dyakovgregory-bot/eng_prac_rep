@@ -1,5 +1,5 @@
-#include "spawner.h"
-#include "../game_cycle/constants.h"
+#include "projectile/spawner.h"
+#include "game_cycle/constants.h"
 #include <algorithm>
 #include <cstdlib>
 
@@ -12,7 +12,7 @@ void Spawner::reset()
     lastLine_ = -1;
 }
 
-void Spawner::spawn(int playerDir, double speed)
+void Spawner::spawn(int playerDirection, double speed)
 {
     // выбираем линию, желательно не ту же, что в прошлый раз
     int line = std::rand() % 3;
@@ -23,13 +23,13 @@ void Spawner::spawn(int playerDir, double speed)
     lastLine_ = line;
 
     // летят СО стороны, куда смотрит персонаж, и двигаются к нему
-    int projDir = (playerDir > 0) ? -1 : +1;
-    double x = (playerDir > 0) ? Config::WINDOW_WIDTH + 20.0 : -Config::PROJ_WIDTH - 20.0;
+    int projectileDirection = (playerDirection > 0) ? -1 : +1;
+    double x = (playerDirection > 0) ? Config::WINDOW_WIDTH + 20.0 : -Config::PROJ_WIDTH - 20.0;
 
-    projectiles_.emplace_back(line, x, speed, projDir);
+    projectiles_.emplace_back(line, x, speed, projectileDirection);
 }
 
-void Spawner::update(double dt, int playerDir, double elapsed)
+void Spawner::update(double dt, int playerDirection, double elapsed)
 {
     // рост сложности
     double t = std::min(1.0, elapsed / Config::DIFFICULTY_TIME);
@@ -40,7 +40,7 @@ void Spawner::update(double dt, int playerDir, double elapsed)
     while (timer_ >= interval)
     {
         timer_ -= interval;
-        spawn(playerDir, speed);
+        spawn(playerDirection, speed);
     }
 
     for (auto& p : projectiles_)

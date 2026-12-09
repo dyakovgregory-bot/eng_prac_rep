@@ -1,8 +1,9 @@
-#include "hud.h"
+#include "user_interface/hud.h"
 #include <FL/fl_draw.H>
 #include <string>
 
-void HUD::draw(const GameStats& stats, int windowWidth) const {
+void HUD::draw(const GameStats& stats, int windowWidth) const
+{
     fl_font(FL_HELVETICA_BOLD, 20);
     
     // 1. Отрисовка счёта (слева сверху)
@@ -14,7 +15,8 @@ void HUD::draw(const GameStats& stats, int windowWidth) const {
     fl_color(FL_DARK_RED);
     fl_draw("Lives:", windowWidth - 180, 35);
     
-    for (int i = 0; i < stats.lives; ++i) {
+    for (int i = 0; i < stats.lives; ++i)
+    {
         fl_color(FL_RED);
         fl_rectf(windowWidth - 110 + i * 30, 18, 20, 20);
     }
