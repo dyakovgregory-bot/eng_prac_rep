@@ -1,24 +1,21 @@
 #pragma once
 #include <FL/Fl.H>
 #include <FL/Fl_Double_Window.H>
+#include "../game/game.h"
+#include "../user_interface/game_state.h"
+#include "../user_interface/hud.h"
+#include "../user_interface/menu.h"
 
-// Заглушка класса игры, чтобы окно уже сейчас могло вызывать game.update()
-struct Game
-{
-    void update(double dt)
-    {
-        // Сюда позже добавится логика движения снарядов и проверки столкновений
-    }
-};
-
-class GameWindow : public Fl_Double_Window
-{
+class GameWindow : public Fl_Double_Window {
 private:
     Game game;
-    static void timerCallback(void* userdata); // Коллбэк для Fl::add_timeout
+    HUD hud;
+    Menu menu;
+
+    static void timerCallback(void* userdata);
 
 public:
     GameWindow(int w, int h, const char* title);
-    void draw() override;       // Отрисовка кадра
-    int handle(int event) override; // Задел на будущее для клавиатуры
+    void draw() override;
+    int handle(int event) override;
 };

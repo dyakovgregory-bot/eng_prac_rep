@@ -15,6 +15,7 @@ namespace Config {
     constexpr double JUMP_DURATION = 0.45; // sec
     constexpr double SIT_DURATION = 0.45; // sec
     constexpr double PLAYER_POS_X = 450.0; // initial position, center of screen
+    constexpr int START_LIVES = 3;
 
     // Projectile line coordinates
     constexpr int LINE_TOP_Y = 130; // sit to dodge

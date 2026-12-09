@@ -1,5 +1,5 @@
 #include "game.h"
-#include "..game_cycle/constants.h"
+#include "./game_cycle/constants.h"
 #include <cstdio>
 
 Game::Game() {
@@ -11,7 +11,7 @@ void Game::reset() {
     player_.reset();
     spawner_.reset();
     score_ = 0;
-    lives_ = Constants::START_LIVES;
+    lives_ = Config::START_LIVES;
     elapsed_ = 0.0;
     state_ = GameState::Menu;
 }
@@ -20,7 +20,7 @@ void Game::start() {
     player_.reset();
     spawner_.reset();
     score_ = 0;
-    lives_ = Constants::START_LIVES;
+    lives_ = Config::START_LIVES;
     elapsed_ = 0.0;
     state_ = GameState::Playing;
 }
@@ -34,7 +34,7 @@ void Game::update(double dt) {
     if (state_ != GameState::Playing) return;
 
     elapsed_ += dt;
-    player_.update(dt);
+    player_.returnToStand(dt);
 
     int dir = (player_.direction() == Direction::Right) ? +1 : -1;
     spawner_.update(dt, dir, elapsed_);
@@ -48,14 +48,14 @@ void Game::update(double dt) {
 }
 
 void Game::checkCollisions() {
-    for (auto& o : spawner_.obstacles()) {
+    for (auto& o : spawner_.projectiles()) {
         if (o.counted()) continue;
 
         // проверяем пересечение по X
-        double pL = player_.x();
-        double pR = player_.x() + player_.width();
-        double oL = o.x();
-        double oR = o.x() + o.width();
+        double pL = player_.pos_x();
+        double pR = player_.pos_x() + player_.width();
+        double oL = o.pos_x();
+        double oR = o.pos_x() + o.width();
         if (oR < pL || oL > pR) continue;
 
         // X пересеклись
@@ -68,8 +68,8 @@ void Game::checkCollisions() {
         // та же линия — проверяем стойку
         bool dodged = false;
         if (o.line() == 0) dodged = player_.isJumping(); // низ → прыжок
-        else if (o.line() == 1) dodged = player_.stance() == Stance::Stand; // середина → Stand
-        else dodged = player_.isDucking(); // верх → присед
+        else if (o.line() == 1) dodged = player_.stance() == Posture::Stand; // середина → Stand
+        else dodged = player_.isSitting(); // верх → присед
 
         o.markCounted();
         if (dodged) {

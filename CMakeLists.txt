@@ -25,11 +25,17 @@ add_executable(project ${SOURCES}
     project/main.cpp
     project/player/player.cpp
     project/projectile/projectile.cpp
-    project/projectile/spawner.cpp)
+    project/projectile/spawner.cpp
+    project/projectile/projectile.h
+    project/user_interface/game_state.h
+    project/user_interface/hud.cpp
+    project/user_interface/menu.cpp
+    project/game/game.cpp)
 
 target_link_libraries(project PRIVATE fltk)
 
 target_include_directories(project PRIVATE 
     ${fltk_SOURCE_DIR} 
     ${fltk_BINARY_DIR}
+    project
 )

@@ -1,6 +1,6 @@
 #pragma once
 #include <vector>
-#include "projectile/projectile.h"
+#include "projectile.h"
 
 class Spawner
 {

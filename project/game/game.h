@@ -1,5 +1,5 @@
 #pragma once
-#include "player/player.h"
+#include "./player/player.h"
 #include "projectile/spawner.h"
 
 enum class GameState { Menu, Playing, Paused, GameOver };
@@ -27,7 +27,7 @@ public:
     void onUp() { player_.moveUp(); }
     void onDown() { player_.moveDown(); }
     void onJump() { player_.jump(); }
-    void onDuck() { player_.duck(); }
+    void onDuck() { player_.sit(); }
 
 private:
     GameState state_;
