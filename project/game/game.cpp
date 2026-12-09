@@ -78,7 +78,7 @@ void Game::checkCollisions()
         double projectileRightX = projectile.posX() + projectile.width();
         double projectileCenter = projectile.posX() + projectile.width() * 0.5;
 
-        if (projectileRightX < playerLeftX || projectileLeftX > projectileRightX) continue;
+        if (projectileRightX < playerLeftX || projectileLeftX > playerRightX) continue;
 
         // 1. Проверяем направление взгляда по реальной позиции снаряда:
         // Если снаряд левее центра игрока — смотрим влево (Left)
