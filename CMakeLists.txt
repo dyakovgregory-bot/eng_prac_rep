@@ -30,7 +30,8 @@ add_executable(project ${SOURCES}
     project/user_interface/game_state.h
     project/user_interface/hud.cpp
     project/user_interface/menu.cpp
-    project/game/game.cpp)
+    project/game/game.cpp
+    project/renderer/renderer.cpp)
 
 target_link_libraries(project PRIVATE fltk)
 
