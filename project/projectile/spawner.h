@@ -2,7 +2,8 @@
 #include <vector>
 #include "projectile/projectile.h"
 
-class Spawner {
+class Spawner
+{
 public:
     Spawner();
     void reset();
@@ -16,7 +17,7 @@ public:
 private:
     std::vector<Projectile> projectiles_;
     double timer_;
-    int    lastLine_;
+    int lastLine_;
 
     void spawn(int playerDir, double speed);
 };

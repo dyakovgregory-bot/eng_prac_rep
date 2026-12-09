@@ -22,14 +22,11 @@ namespace Config {
     constexpr int LINE_BOTTOM_Y = 470; // jump to dodge
     constexpr int PROJ_WIDTH = 40;
     constexpr int PROJ_HEIGHT = 40;
-    constexpr int PROJ_W = 40;
-    constexpr int PROJ_H = 40;
     constexpr double BASE_PROJ_SPEED = 300.0;
     constexpr double MAX_PROJ_SPEED = 900.0;
     constexpr double BASE_SPAWN_INTERVAL = 1.2;
     constexpr double MIN_SPAWN_INTERVAL = 0.35;
     constexpr double DIFFICULTY_TIME = 60.0; // секунд до максимума
-
 
     // Speed (px/sec)
     constexpr double PROJECTILE_SPEED = 250.0;
