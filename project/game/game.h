@@ -24,10 +24,10 @@ public:
     // Ввод
     void onLeft() { player_.turnLeft(); }
     void onRight() { player_.turnRight(); }
-    void onUp() { player_.moveUp(); }
-    void onDown() { player_.moveDown(); }
     void onJump() { player_.jump(); }
     void onDuck() { player_.sit(); }
+    void onForm(FormColor form) { player_.setForm(form); }
+
 
 private:
     GameState state_;
@@ -40,3 +40,4 @@ private:
 
     void checkCollisions();
 };
+

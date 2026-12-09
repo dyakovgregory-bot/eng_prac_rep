@@ -17,21 +17,37 @@ void Renderer::drawLines() {
 }
 
 void Renderer::drawPlayer(const Player& p) {
-    // цвет зависит от стойки
-    if (p.isJumping()) fl_color(120, 220, 120);
-    else if (p.isSitting()) fl_color(220, 200, 100);
-    else fl_color(200, 200, 220);
+    int x = (int)p.pos_x();
+    int y = (int)p.pos_y();
+    int w = (int)p.width();
+    int h = (int)p.height();
 
-    fl_rectf((int)p.pos_x(), (int)p.pos_y(), (int)p.width(), (int)p.height());
+    // 1. Базовый цвет тела персонажа
+    if (p.isJumping())      fl_color(180, 240, 180);
+    else if (p.isSitting()) fl_color(240, 220, 140);
+    else                    fl_color(200, 200, 220);
 
-    // "глаз" — показывает направление
+    fl_rectf(x, y, w, h);
+
+    // 2. Постоянная цветная окантовка текущей формы
+    if (p.form() == FormColor::Red)        fl_color(255, 60, 60);   // красный
+    else if (p.form() == FormColor::Green) fl_color(60, 255, 100);  // зелёный
+    else                                   fl_color(70, 150, 255);  // синий
+
+    fl_line_style(FL_SOLID, 5);
+    fl_rect(x - 2, y - 2, w + 4, h + 4);
+    fl_line_style(FL_SOLID, 0);
+
+    // 3. "Глаз" — показывает направление взгляда
     fl_color(20, 20, 20);
     double eyeX = (p.direction() == Direction::Right)
-                  ? p.pos_x() + p.width() * 0.65
-                  : p.pos_x() + p.width() * 0.15;
-    double eyeY = p.pos_y() + p.height() * 0.2;
+                  ? x + w * 0.65
+                  : x + w * 0.15;
+    double eyeY = y + 20;
     fl_rectf((int)eyeX, (int)eyeY, 10, 10);
 }
+
+
 
 void Renderer::drawObstacles(const Spawner& s) {
     for (const auto& o : s.projectiles()) {

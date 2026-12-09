@@ -1,5 +1,6 @@
 #include "window.h"
 #include "constants.h"
+#include "../renderer/renderer.h"
 #include <FL/fl_draw.H>
 
 GameWindow::GameWindow(int w, int h, const char* title)
@@ -20,15 +21,7 @@ void GameWindow::timerCallback(void* userdata) {
 void GameWindow::draw() {
     Fl_Double_Window::draw();
 
-    // Базовая отрисовка трёх линий
-    fl_color(FL_GRAY);
-    fl_line(0, Config::LINE_TOP_Y, Config::WINDOW_WIDTH, Config::LINE_TOP_Y);
-    fl_line(0, Config::LINE_MIDDLE_Y, Config::WINDOW_WIDTH, Config::LINE_MIDDLE_Y);
-    fl_line(0, Config::LINE_BOTTOM_Y, Config::WINDOW_WIDTH, Config::LINE_BOTTOM_Y);
-
-    // Временная отрисовка игрока (позже заменится на отрисовку game.player() и game.spawner())
-    fl_color(FL_RED);
-    fl_rectf(Config::PLAYER_POS_X - 20, Config::LINE_MIDDLE_Y - 40, 40, 80);
+    Renderer::drawWorld(game);
 
     // Собираем актуальные цифры из игры для HUD
     GameStats currentStats;
@@ -78,13 +71,16 @@ int GameWindow::handle(int event) {
         if (game.state() == GameState::Playing) {
             if (key == FL_Left || key == 'a')  { game.onLeft();  return 1; }
             if (key == FL_Right || key == 'd') { game.onRight(); return 1; }
-            if (key == FL_Up || key == 'w')    { game.onUp();    return 1; }
-            if (key == FL_Down || key == 's')  { game.onDown();  return 1; }
-            if (key == ' ')                    { game.onJump();  return 1; }
-            if (key == FL_Control_L || key == 'c') { game.onDuck(); return 1; }
+            if (key == ' ' || key == FL_Up || key == 'w')          { game.onJump(); return 1; }
+            if (key == FL_Control_L || key == FL_Down || key == 's') { game.onDuck(); return 1; }
+            
+            // Переключение постоянной формы (цвета)
+            if (key == '1' || key == 'j') { game.onForm(FormColor::Red);   return 1; }
+            if (key == '2' || key == 'k') { game.onForm(FormColor::Green); return 1; }
+            if (key == '3' || key == 'l') { game.onForm(FormColor::Blue);  return 1; }
+
         }
     }
-
     // Клик мышкой по кнопкам меню
     if (event == FL_PUSH && Fl::event_button() == FL_LEFT_MOUSE) {
         int mx = Fl::event_x();
