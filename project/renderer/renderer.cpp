@@ -1,6 +1,31 @@
 #include "renderer/renderer.h"
 #include "game_cycle/constants.h"
 #include <FL/fl_draw.H>
+#include <FL/Fl_PNG_Image.H>
+#include <memory>
+#include <iostream>
+
+namespace {
+    // Структура для хранения загруженных спрайтов в памяти (загружаются 1 раз)
+    struct PlayerSprites {
+        std::unique_ptr<Fl_PNG_Image> standLeft;
+        std::unique_ptr<Fl_PNG_Image> standRight;
+        std::unique_ptr<Fl_PNG_Image> crouchLeft;
+        std::unique_ptr<Fl_PNG_Image> crouchRight;
+        bool loaded = false;
+
+        void init() {
+            if (loaded) return;
+            standLeft   = std::make_unique<Fl_PNG_Image>("import/player_stand_left.png");
+            standRight  = std::make_unique<Fl_PNG_Image>("import/player_stand_right.png");
+            crouchLeft  = std::make_unique<Fl_PNG_Image>("import/player_crouch_left.png");
+            crouchRight = std::make_unique<Fl_PNG_Image>("import/player_crouch_right.png");
+            loaded = true;
+        }
+    };
+
+    PlayerSprites sprites;
+}
 
 void Renderer::drawBackground()
 {
@@ -20,43 +45,72 @@ void Renderer::drawLines()
 
 void Renderer::drawPlayer(const Player& p)
 {
+    sprites.init(); // Загрузит картинки только при самом первом кадре
+
     int x = (int)p.posX();
     int y = (int)p.posY();
     int w = (int)p.width();
     int h = (int)p.height();
 
-     // 1. Базовый цвет тела персонажа
-    if (p.isJumping()) fl_color(180, 240, 180);
-    else if (p.isSitting()) fl_color(240, 220, 140);
-    else fl_color(200, 200, 220);
+    // 1. Рисуем многослойную цветную ауру защитного костюма под персонажем
+    Fl_Color mainColor, glowColor;
+    if (p.form() == FormColor::Red) {
+        mainColor = fl_rgb_color(255, 60, 60);
+        glowColor = fl_rgb_color(140, 25, 35);
+    } else if (p.form() == FormColor::Green) {
+        mainColor = fl_rgb_color(60, 255, 100);
+        glowColor = fl_rgb_color(25, 130, 55);
+    } else {
+        mainColor = fl_rgb_color(70, 150, 255);
+        glowColor = fl_rgb_color(30, 65, 140);
+    }
 
-    fl_rectf(x, y, w, h);
+    // Внешнее мягкое свечение ауры (овал вокруг персонажа)
+    fl_color(glowColor);
+    fl_pie(x - 14, y - 10, w + 28, h + 20, 0, 360);
 
-    // 2. Постоянная цветная окантовка текущей формы
-    if (p.form() == FormColor::Red) fl_color(255, 60, 60); // красный
-    else if (p.form() == FormColor::Green) fl_color(60, 255, 100); // зелёный
-    else fl_color(70, 150, 255); // синий
-
-    fl_line_style(FL_SOLID, 5);
-    fl_rect(x - 2, y - 2, w + 4, h + 4);
+    // Внутренний яркий контур энергетического щита
+    fl_color(mainColor);
+    fl_line_style(FL_SOLID, 3);
+    fl_arc(x - 8, y - 5, w + 16, h + 10, 0, 360);
     fl_line_style(FL_SOLID, 0);
 
-    // 3. "Глаз" — показывает направление взгляда
-    fl_color(20, 20, 20);
-    double eyeX = (p.direction() == Direction::Right) ? x + w * 0.65 : x + w * 0.15;
-    double eyeY = y + 20;
-    fl_rectf((int)eyeX, (int)eyeY, 10, 10);
+    // 2. Выбираем нужный спрайт (стойка или сгруппированный для прыжка/приседа)
+    bool isActionPose = p.isSitting() || p.isJumping();
+    bool isRight = (p.direction() == Direction::Right);
+
+    Fl_PNG_Image* currentImg = nullptr;
+    if (isActionPose) {
+        currentImg = isRight ? sprites.crouchRight.get() : sprites.crouchLeft.get();
+    } else {
+        currentImg = isRight ? sprites.standRight.get() : sprites.standLeft.get();
+    }
+
+    // 3. Отрисовываем спрайт (с подгонкой размера под хитбокс, если w/h != 128)
+    if (currentImg && currentImg->w() > 0) {
+        if (currentImg->w() == w && currentImg->h() == h) {
+            currentImg->draw(x, y);
+        } else {
+            // Масштабируем под текущую высоту (например, при приседе) и удаляем временную копию
+            std::unique_ptr<Fl_Image> scaled(currentImg->copy(w, h));
+            scaled->draw(x, y);
+        }
+    } else {
+        // Запасной вариант (если забыли положить PNG в папку assets)
+        std::cout << "png not found!" << "\n";
+        fl_color(200, 200, 220);
+        fl_rectf(x, y, w, h);
+    }
 }
 
 void Renderer::drawObstacles(const Spawner& s)
 {
-    
     for (const auto& o : s.projectiles())
     {
         if (o.blocked()) continue;
-        if (o.color() == ProjColor::Red) fl_color(255, 60, 60); // красный
-        else if (o.color() == ProjColor::Green) fl_color(60, 255, 100); // зелёный
-        else fl_color(70, 150, 255); // синий
+        if (o.color() == ProjColor::Red)        fl_color(255, 60, 60);
+        else if (o.color() == ProjColor::Green) fl_color(60, 255, 100);
+        else                                    fl_color(70, 150, 255);
         fl_rectf((int)o.posX(), (int)o.posY(), (int)o.width(), (int)o.height());
     }
 }
