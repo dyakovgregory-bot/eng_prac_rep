@@ -1,41 +1,47 @@
 #include "projectile/spawner.h"
 #include "game_cycle/constants.h"
 #include <algorithm>
-#include <cstdlib>
+#include <random>
 
-Spawner::Spawner() { reset(); }
+Spawner::Spawner()
+{
+    reset();
+}
 
 void Spawner::reset()
 {
     projectiles_.clear();
-    timer_ = -0.5;       // полсекунды до первого спавна
+    timer_ = -0.5;
     lastLine_ = -1;
 }
 
 void Spawner::spawn(int playerDirection, double speed)
 {
-    // выбираем линию, желательно не ту же, что в прошлый раз
-    int line = std::rand() % 3;
+    // Инициализируем C++ генератор один раз при первом вызове
+    static std::mt19937 gen(std::random_device{}());
+    std::uniform_int_distribution<int> lineDist(0, 2);
+    std::uniform_int_distribution<int> offsetDist(1, 2);
+    std::uniform_int_distribution<int> dirDist(0, 1);
+    std::uniform_int_distribution<int> colorDist(0, 2);
+
+    int line = lineDist(gen);
     if (line == lastLine_)
     {
-        line = (line + 1 + std::rand() % 2) % 3;
+        line = (line + offsetDist(gen)) % 3;
     }
     lastLine_ = line;
 
-    // Случайная сторона: +1 (летит слева направо) или -1 (летит справа налево)
-    int projectileDirection = (std::rand() % 2 == 0) ? +1 : -1;
+    int projectileDirection = (dirDist(gen) == 0) ? +1 : -1;
     double x = (projectileDirection > 0) ? -Config::PROJ_WIDTH - 20.0
-                             : Config::WINDOW_WIDTH + 20.0;
+        : Config::WINDOW_WIDTH + 20.0;
 
-    // Случайный цвет снаряда
-    ProjColor color = static_cast<ProjColor>(std::rand() % 3);
+    ProjColor color = static_cast<ProjColor>(colorDist(gen));
 
     projectiles_.emplace_back(line, x, speed, projectileDirection, color);
 }
 
 void Spawner::update(double dt, int playerDirection, double elapsed)
 {
-    // рост сложности
     double t = std::min(1.0, elapsed / Config::DIFFICULTY_TIME);
     double speed = Config::BASE_PROJ_SPEED + (Config::MAX_PROJ_SPEED - Config::BASE_PROJ_SPEED) * t;
     double interval = Config::BASE_SPAWN_INTERVAL + (Config::MIN_SPAWN_INTERVAL - Config::BASE_SPAWN_INTERVAL) * t;
@@ -53,7 +59,7 @@ void Spawner::update(double dt, int playerDirection, double elapsed)
     }
 
     projectiles_.erase(
-        std::remove_if(projectiles_.begin(), projectiles_.end(), [](const Projectile& p){ return p.offScreen(); }),
+        std::remove_if(projectiles_.begin(), projectiles_.end(), [](const Projectile& p) { return p.offScreen() || p.blocked(); }),
         projectiles_.end()
     );
 }
