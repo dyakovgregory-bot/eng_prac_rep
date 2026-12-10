@@ -18,6 +18,7 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(fltk)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS "project/*.cpp")
+file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/import DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 
 add_executable(project ${SOURCES}
     project/game_cycle/window.cpp
@@ -33,7 +34,12 @@ add_executable(project ${SOURCES}
     project/game/game.cpp
     project/renderer/renderer.cpp)
 
-target_link_libraries(project PRIVATE fltk)
+target_link_libraries(project PRIVATE
+    fltk
+    fltk_images
+    fltk_png
+    fltk_z
+)
 
 target_include_directories(project PRIVATE 
     ${fltk_SOURCE_DIR} 
