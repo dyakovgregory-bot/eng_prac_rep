@@ -88,16 +88,8 @@ int GameWindow::handle(int event)
         // Управление персонажем во время игры (подключаем методы тиммейта)
         if (game.state() == GameState::Playing)
         {
-            if (key == FL_Left || key == 'a')
-            {
-                game.onLeft();
-                return 1;
-            }
-            if (key == FL_Right || key == 'd')
-            {
-                game.onRight();
-                return 1;
-            }
+            if (key == FL_Left || key == 'a') { game.onLeft(); return 1; }
+            if (key == FL_Right || key == 'd') { game.onRight(); return 1; }
             if (key == ' ' || key == FL_Up || key == 'w') { game.onJump(); return 1; }
             if (key == FL_Control_L || key == FL_Down || key == 's') { game.onSit(); return 1; }
             

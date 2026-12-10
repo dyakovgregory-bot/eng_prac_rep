@@ -74,6 +74,8 @@ void Menu::drawGameOver(int w, int h, int finalScore)
 
 bool Menu::isButtonClicked(int mouseX, int mouseY) const
 {
-    return (mouseX >= btnX && mouseX <= btnX + btnW &&
-            mouseY >= btnY && mouseY <= btnY + btnH);
+    return (
+        mouseX >= btnX && mouseX <= btnX + btnW &&
+        mouseY >= btnY && mouseY <= btnY + btnH
+    );
 }
