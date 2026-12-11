@@ -17,12 +17,12 @@ void Spawner::reset()
 
 void Spawner::spawn(int playerDirection, double speed)
 {
-    // Инициализируем C++ генератор один раз при первом вызове
     static std::mt19937 gen(std::random_device{}());
     std::uniform_int_distribution<int> lineDist(0, 2);
     std::uniform_int_distribution<int> offsetDist(1, 2);
     std::uniform_int_distribution<int> dirDist(0, 1);
     std::uniform_int_distribution<int> colorDist(0, 2);
+    std::uniform_int_distribution<int> skinDist(0, 2); // <-- Случайный скин (0, 1 или 2)
 
     int line = lineDist(gen);
     if (line == lastLine_)
@@ -36,8 +36,9 @@ void Spawner::spawn(int playerDirection, double speed)
         : Config::WINDOW_WIDTH + 20.0;
 
     ProjColor color = static_cast<ProjColor>(colorDist(gen));
+    int skinIndex = skinDist(gen); // <-- Выбираем номер скина
 
-    projectiles_.emplace_back(line, x, speed, projectileDirection, color);
+    projectiles_.emplace_back(line, x, speed, projectileDirection, color, skinIndex);
 }
 
 void Spawner::update(double dt, int playerDirection, double elapsed)

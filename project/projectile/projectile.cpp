@@ -1,8 +1,9 @@
 #include "projectile/projectile.h"
 #include "game_cycle/constants.h"
 
-Projectile::Projectile(int line, double posX, double speed, int directionSign, ProjColor color)
-    : line_(line), posX_(posX), speed_(speed), directionSign_(directionSign), color_(color), counted_(false), blocked_(false)
+Projectile::Projectile(int line, double posX, double speed, int directionSign, ProjColor color, int skinIndex)
+    : line_(line), posX_(posX), speed_(speed), directionSign_(directionSign), 
+      color_(color), skinIndex_(skinIndex), counted_(false), blocked_(false)
 {
     width_ = Config::PROJ_WIDTH;
     height_ = Config::PROJ_HEIGHT;
@@ -12,6 +13,7 @@ Projectile::Projectile(int line, double posX, double speed, int directionSign, P
                            : Config::LINE_MIDDLE_Y;
     posY_ = base - Config::PROJ_HEIGHT;
 }
+
 
 void Projectile::update(double dt)
 {

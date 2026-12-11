@@ -5,7 +5,7 @@ enum class ProjColor { Red, Green, Blue };
 class Projectile
 {
 public:
-    Projectile(int line, double posX, double speed, int directionSign, ProjColor color);
+    Projectile(int line, double posX, double speed, int directionSign, ProjColor color, int skinIndex = 0);
 
     void update(double dt);
     bool offScreen() const;
@@ -20,7 +20,8 @@ public:
     ProjColor color() const { return color_; }
     void markCounted() { counted_ = true; }
     bool blocked() const { return blocked_; }
-    void markBlocked()   { blocked_ = true; counted_ = true; }
+    void markBlocked() { blocked_ = true; counted_ = true; }
+    int skinIndex() const { return skinIndex_; }
 
 private:
     int line_;
@@ -30,4 +31,5 @@ private:
     bool counted_;   // уже обработан в коллизии
     ProjColor color_;
     bool blocked_;
+    int skinIndex_;
 };
