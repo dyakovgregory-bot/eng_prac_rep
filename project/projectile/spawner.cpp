@@ -22,7 +22,7 @@ void Spawner::spawn(int playerDirection, double speed)
     std::uniform_int_distribution<int> offsetDist(1, 2);
     std::uniform_int_distribution<int> dirDist(0, 1);
     std::uniform_int_distribution<int> colorDist(0, 2);
-    std::uniform_int_distribution<int> skinDist(0, 2); // <-- Случайный скин (0, 1 или 2)
+    std::uniform_int_distribution<int> skinDist(0, 2);
 
     int line = lineDist(gen);
     if (line == lastLine_)
@@ -32,11 +32,10 @@ void Spawner::spawn(int playerDirection, double speed)
     lastLine_ = line;
 
     int projectileDirection = (dirDist(gen) == 0) ? +1 : -1;
-    double x = (projectileDirection > 0) ? -Config::PROJ_WIDTH - 20.0
-        : Config::WINDOW_WIDTH + 20.0;
+    double x = (projectileDirection > 0) ? -Config::PROJ_WIDTH - 20.0 : Config::WINDOW_WIDTH + 20.0;
 
     ProjColor color = static_cast<ProjColor>(colorDist(gen));
-    int skinIndex = skinDist(gen); // <-- Выбираем номер скина
+    int skinIndex = skinDist(gen);
 
     projectiles_.emplace_back(line, x, speed, projectileDirection, color, skinIndex);
 }

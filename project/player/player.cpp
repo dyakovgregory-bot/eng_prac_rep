@@ -56,7 +56,7 @@ void Player::sit()
 
 void Player::setForm(FormColor form)
 {
-    form_ = form; // переключаем цвет в любой момент без таймера
+    form_ = form;
 }
 
 void Player::update(double dt)

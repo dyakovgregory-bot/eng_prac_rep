@@ -8,7 +8,6 @@ public:
     Spawner();
     void reset();
 
-    // playerDir: +1 = смотрит вправо, -1 = влево
     void update(double dt, int playerDir, double elapsed);
 
     std::vector<Projectile>& projectiles() { return projectiles_; }

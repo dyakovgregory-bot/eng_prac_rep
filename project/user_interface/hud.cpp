@@ -6,12 +6,10 @@ void HUD::draw(const GameStats& stats, int windowWidth) const
 {
     fl_font(FL_HELVETICA_BOLD, 20);
     
-    // 1. Отрисовка счёта (слева сверху)
     fl_color(FL_BLACK);
     std::string scoreText = "Score: " + std::to_string(stats.score);
     fl_draw(scoreText.c_str(), 20, 35);
 
-    // 2. Отрисовка жизней (справа сверху в виде красных квадратов/сердец)
     fl_color(FL_DARK_RED);
     fl_draw("Lives:", windowWidth - 180, 35);
     

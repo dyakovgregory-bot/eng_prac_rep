@@ -25,9 +25,9 @@ public:
     void jump();
     void sit();
 
-    void setForm(FormColor form); // постоянное переключение цвета формы
+    void setForm(FormColor form);
 
-    void update(double dt);       // таймер только для прыжка и приседа
+    void update(double dt);
 
     double posX() const { return posX_; }
     double posY() const { return posY_; }

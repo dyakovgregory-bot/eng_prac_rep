@@ -27,8 +27,8 @@ private:
     int line_;
     double posX_, posY_, width_, height_;
     double speed_;
-    int directionSign_;   // +1 → движется вправо, -1 → влево
-    bool counted_;   // уже обработан в коллизии
+    int directionSign_;
+    bool counted_;
     ProjColor color_;
     bool blocked_;
     int skinIndex_;

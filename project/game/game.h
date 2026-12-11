@@ -21,7 +21,6 @@ public:
     const Player& player() const { return player_; }
     const Spawner& spawner() const { return spawner_; }
 
-    // Input
     void onLeft() { player_.turnLeft(); }
     void onRight() { player_.turnRight(); }
     void onJump() { player_.jump(); }

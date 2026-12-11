@@ -9,13 +9,13 @@ namespace Config {
 
     // Player
     constexpr int PLAYER_WIDTH = 50;
-    constexpr int PLAYER_HEIGHT = 340;      // Y от 100 до 440 (закрывает 160, 300, 440)
-    constexpr int SIT_HEIGHT = 240;         // при приседе Y от 200 до 440 (открывает только 160)
-    constexpr int JUMP_HEIGHT = 110;        // при прыжке Y от -10 до 330 (открывает только 440)
-    constexpr double JUMP_DURATION = 0.45;  // sec
-    constexpr double SIT_DURATION = 0.45;   // sec
-    constexpr double FORM_DURATION = 0.45;  // длительность удержания формы (цвета)
-    constexpr double PLAYER_POS_X = 375.0;  // ровно по центру экрана (800/2 - 50/2)
+    constexpr int PLAYER_HEIGHT = 340;
+    constexpr int SIT_HEIGHT = 240;
+    constexpr int JUMP_HEIGHT = 110;
+    constexpr double JUMP_DURATION = 0.45; // sec
+    constexpr double SIT_DURATION = 0.45; // sec
+    constexpr double FORM_DURATION = 0.45; // sec
+    constexpr double PLAYER_POS_X = 375.0;
     constexpr int START_LIVES = 3;
 
     // Projectile

@@ -3,7 +3,6 @@
 class Menu
 {
 private:
-    // Координаты виртуальной кнопки по центру экрана
     int btnX = 0;
     int btnY = 0;
     const int btnW = 220;
@@ -17,6 +16,5 @@ public:
     void drawPauseMenu(int w, int h);
     void drawGameOver(int w, int h, int finalScore);
 
-    // Проверка, попал ли клик мыши в кнопку
     bool isButtonClicked(int mouseX, int mouseY) const;
 };
