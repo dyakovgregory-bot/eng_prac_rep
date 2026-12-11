@@ -22,9 +22,9 @@ namespace
         {
             if (loaded) return;
 
-            standLeft   = std::make_unique<Fl_PNG_Image>("import/player_stand_left.png");
-            standRight  = std::make_unique<Fl_PNG_Image>("import/player_stand_right.png");
-            crouchLeft  = std::make_unique<Fl_PNG_Image>("import/player_crouch_left.png");
+            standLeft = std::make_unique<Fl_PNG_Image>("import/player_stand_left.png");
+            standRight = std::make_unique<Fl_PNG_Image>("import/player_stand_right.png");
+            crouchLeft = std::make_unique<Fl_PNG_Image>("import/player_crouch_left.png");
             crouchRight = std::make_unique<Fl_PNG_Image>("import/player_crouch_right.png");
 
             projSkins[0][0] = std::make_unique<Fl_PNG_Image>("import/matrix_tag.png");
@@ -85,18 +85,18 @@ void Renderer::drawPlayer(const Player& p)
     Fl_Color mainColor, glowColor;
     if (p.form() == FormColor::Red)
     {
-        mainColor = fl_rgb_color(255, 60, 60);
-        glowColor = fl_rgb_color(140, 25, 35);
+        mainColor = fl_rgb_color(140, 25, 35);
+        glowColor = fl_rgb_color(255, 60, 60);
     }
     else if (p.form() == FormColor::Green)
     {
-        mainColor = fl_rgb_color(60, 255, 100);
-        glowColor = fl_rgb_color(25, 130, 55);
+        mainColor = fl_rgb_color(25, 130, 55);
+        glowColor = fl_rgb_color(0, 255, 26);
     }
     else
     {
-        mainColor = fl_rgb_color(70, 150, 255);
-        glowColor = fl_rgb_color(30, 65, 140);
+        mainColor = fl_rgb_color(30, 65, 140);
+        glowColor = fl_rgb_color(70, 150, 255);
     }
     drawColorAura(x, y, w, h, mainColor, glowColor);
 
@@ -151,20 +151,20 @@ void Renderer::drawObstacles(const Spawner& s)
         if (o.color() == ProjColor::Red)
         {
             colorIdx = 0;
-            mainColor = fl_rgb_color(255, 60, 60);
-            glowColor = fl_rgb_color(140, 25, 35);
+            mainColor = fl_rgb_color(140, 25, 35);
+            glowColor = fl_rgb_color(255, 60, 60);
         }
         else if (o.color() == ProjColor::Green)
         {
             colorIdx = 1;
-            mainColor = fl_rgb_color(60, 255, 100);
-            glowColor = fl_rgb_color(25, 130, 55);
+            mainColor = fl_rgb_color(25, 130, 55);
+            glowColor = fl_rgb_color(0, 255, 26);
         }
         else
         {
             colorIdx = 2;
-            mainColor = fl_rgb_color(70, 150, 255);
-            glowColor = fl_rgb_color(30, 65, 140);
+            mainColor = fl_rgb_color(30, 65, 140);
+            glowColor = fl_rgb_color(70, 150, 255);
         }
 
         drawColorAura(x, y, w, h, mainColor, glowColor);
@@ -182,8 +182,9 @@ void Renderer::drawObstacles(const Spawner& s)
             }
             else
             {
-                std::unique_ptr<Fl_Image> scaled(skinImg->copy(w, h));
-                scaled->draw(x, y);
+                int pad = 8;
+                std::unique_ptr<Fl_Image> scaled(skinImg->copy(w - pad * 2, h - pad * 2));
+                scaled->draw(x + pad, y + pad);
             }
         }
         else
