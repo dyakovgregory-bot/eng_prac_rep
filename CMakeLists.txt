@@ -46,3 +46,15 @@ target_include_directories(project PRIVATE
     ${fltk_BINARY_DIR}
     project
 )
+
+add_executable(run_tests
+    tests/run_tests.cpp
+    project/game/game.cpp
+    project/player/player.cpp
+    project/projectile/projectile.cpp
+    project/projectile/spawner.cpp
+)
+
+target_include_directories(run_tests PRIVATE project)
+
+file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_cases.txt DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/tests)

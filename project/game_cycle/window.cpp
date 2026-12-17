@@ -39,12 +39,12 @@ void GameWindow::draw()
         }
         case GameState::Playing:
         {
-            hud.draw(currentStats, w());
+            hud.draw(currentStats, w(), h());
             break;
         }
         case GameState::Paused:
         {
-            hud.draw(currentStats, w());
+            hud.draw(currentStats, w(), h());
             menu.drawPauseMenu(w(), h());
             break;
         }

@@ -1,0 +1,12 @@
+# TEST_PLAYER <action: stand|jump|sit> <dt> <expectedPotsure: 0 = Stand, 1 = Jump, 2 = Sit>
+TEST_PLAYER jump 0.1 1
+TEST_PLAYER jump 5.0 0
+TEST_PLAYER sit 0.1 2
+TEST_PLAYER sit 5.0 0
+
+# TEST_PROJ <direction: 1|-1> <speed> <dt> <expectedDeltaX>
+TEST_PROJ 1 200.0 0.5 100.0
+TEST_PROJ -1 300.0 1.0 -300.0
+
+# TEST_GAME <expectedState: 1 = Playing> <expectedScore>
+TEST_GAME 1 0
