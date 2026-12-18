@@ -88,3 +88,8 @@ cmake --build .
 
 ## Скриншоты
 
+![Главное меню]
+<img width="602" height="470" alt="Снимок экрана 2026-12-18 151807" src="https://github.com/user-attachments/assets/a5a13cc7-c654-439a-805d-ae1730ba1a4d" />
+
+![Геймплей]
+<img width="602" height="470" alt="Снимок экрана 2026-12-18 151816" src="https://github.com/user-attachments/assets/232f60d0-2ecd-47c6-a719-1057cb1b1b39" />
